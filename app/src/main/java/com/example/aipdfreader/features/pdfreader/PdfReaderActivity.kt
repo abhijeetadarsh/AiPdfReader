@@ -1,5 +1,7 @@
 package com.example.aipdfreader.features.pdfreader
 
+import android.content.ClipData
+import android.content.ClipboardManager
 import android.content.Intent
 import android.graphics.Color
 import android.graphics.Insets

@@ -3,11 +3,7 @@ package com.example.aipdfreader.features.pdfreader
 import android.graphics.PointF
 import android.graphics.RectF
 import android.view.MotionEvent
-import android.view.View
-import com.artifex.mupdf.fitz.Page
 import com.artifex.mupdf.viewer.MuPDFCore
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
 
 data class SelectedText(
     val text: String,
@@ -54,9 +50,14 @@ class TextSelectionHandler(
     
     private fun selectTextInRange(pageNumber: Int, start: PointF, end: PointF) {
         try {
-            // Get text from the page using MuPDF's text extraction
-            val page = core.getPage(pageNumber) // We'll need to add this method or use reflection
-            val text = extractTextFromPage(page, start, end)
+            // Extract text using MuPDFCore's extractTextFromPage method
+            val text = core.extractTextFromPage(
+                pageNumber,
+                minOf(start.x, end.x),
+                minOf(start.y, end.y),
+                maxOf(start.x, end.x),
+                maxOf(start.y, end.y)
+            )
             
             val bounds = RectF(
                 minOf(start.x, end.x),
@@ -70,17 +71,6 @@ class TextSelectionHandler(
             }
         } catch (e: Exception) {
             e.printStackTrace()
-        }
-    }
-    
-    private fun extractTextFromPage(page: Page?, start: PointF, end: PointF): String {
-        // Use MuPDF's text extraction API
-        // This is a simplified version - actual implementation would use MuPDF's text extraction
-        return try {
-            // For now, return empty - we'll implement proper text extraction
-            ""
-        } catch (e: Exception) {
-            ""
         }
     }
     
