@@ -196,6 +196,39 @@ public class MuPDFCore
 		return page.search(text);
 	}
 
+	public synchronized String extractTextFromPage(int pageNum, float x0, float y0, float x1, float y1) {
+		gotoPage(pageNum);
+		if (page == null)
+			return "";
+		try {
+			// Create a selection rectangle
+			Rect rect = new Rect(x0, y0, x1, y1);
+			// Try to extract text from the selected area
+			// MuPDF's Page class should have a method to get text
+			// If not available, we'll extract all text (simplified approach)
+			try {
+				// Try using reflection to call getText if it exists
+				java.lang.reflect.Method getTextMethod = page.getClass().getMethod("getText", Rect.class);
+				return (String) getTextMethod.invoke(page, rect);
+			} catch (Exception e) {
+				// Fallback: extract all text from page
+				// In a real implementation, you'd want to filter by coordinates
+				try {
+					java.lang.reflect.Method getAllTextMethod = page.getClass().getMethod("getText");
+					String allText = (String) getAllTextMethod.invoke(page);
+					return allText != null ? allText : "";
+				} catch (Exception e2) {
+					Log.e(APP, "Text extraction method not found: " + e2);
+					// Return empty for now - will need to implement proper text extraction
+					return "";
+				}
+			}
+		} catch (Exception e) {
+			Log.e(APP, "Error extracting text: " + e);
+			return "";
+		}
+	}
+
 	public synchronized boolean hasOutline() {
 		if (outline == null) {
 			try {

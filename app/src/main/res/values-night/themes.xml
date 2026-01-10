@@ -1,16 +1,25 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
-    <style name="Theme.AiPdfReader" parent="Theme.MaterialComponents.DayNight.DarkActionBar">
-        <!-- Primary brand color. -->
-        <item name="colorPrimary">@color/purple_200</item>
-        <item name="colorPrimaryVariant">@color/purple_700</item>
-        <item name="colorOnPrimary">@color/black</item>
-        <!-- Secondary brand color. -->
-        <item name="colorSecondary">@color/teal_200</item>
-        <item name="colorSecondaryVariant">@color/teal_200</item>
-        <item name="colorOnSecondary">@color/black</item>
-        <!-- Status bar color. -->
-        <item name="android:statusBarColor">?attr/colorPrimaryVariant</item>
-        <!-- Customize your theme here. -->
+    <!-- Base application theme - One Dark (Night) -->
+    <style name="Theme.AiPdfReader" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <!-- Primary brand color - One Dark Blue -->
+        <item name="colorPrimary">@color/one_dark_primary</item>
+        <item name="colorPrimaryVariant">@color/one_dark_primary_dark</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <!-- Secondary brand color - One Dark Red -->
+        <item name="colorSecondary">@color/one_dark_accent</item>
+        <item name="colorSecondaryVariant">@color/one_dark_accent</item>
+        <item name="colorOnSecondary">@color/white</item>
+        <!-- Background colors -->
+        <item name="android:colorBackground">@color/one_dark_bg</item>
+        <item name="colorSurface">@color/one_dark_surface</item>
+        <item name="colorOnSurface">@color/one_dark_text_primary</item>
+        <item name="colorOnBackground">@color/one_dark_text_primary</item>
+        <!-- Status bar and navigation bar -->
+        <item name="android:statusBarColor">@color/one_dark_surface</item>
+        <item name="android:navigationBarColor">@color/one_dark_surface</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <!-- Card view -->
+        <item name="cardViewStyle">@style/CardView.OneDark</item>
     </style>
 </resources>

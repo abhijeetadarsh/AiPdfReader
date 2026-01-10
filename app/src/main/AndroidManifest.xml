@@ -23,4 +23,10 @@
             </intent-filter>
         </activity>
 
+        <activity
+            android:name=".features.pdfreader.PdfReaderActivity"
+            android:configChanges="orientation|screenSize|screenLayout"
+            android:exported="false"
+            android:theme="@style/Theme.AiPdfReader" />
+
     </application> </manifest>
